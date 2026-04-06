@@ -182,7 +182,14 @@ function showResult(){
   for(const k in subs){const n=(subs[k]-4)/3;s01+=n*(W01[k]||0);s110+=n*(W110[k]||0);}
   const tot=s01+s110;
   let p01=0,p110=0,p1k=100;
-  if(tot>0){p01=Math.round(s01/tot*100);p110=Math.round(s110/tot*100);p1k=Math.max(0,100-p01-p110);}
+  if(tot>0){
+    const raw01=s01/tot*100, raw110=s110/tot*100;
+    p01=Math.max(0,Math.round(raw01));
+    p110=Math.max(0,Math.round(raw110));
+    const total=p01+p110;
+    if(total>100){const r=100/total;p01=Math.round(p01*r);p110=Math.round(p110*r);}
+    p1k=Math.max(0,100-p01-p110);
+  }
   const mt=p01>=p110&&p01>=p1k?'0→1人材型':p110>=p01&&p110>=p1k?'1→10人材型':'10→100人材型';
   document.getElementById('qs').style.display='none';document.getElementById('rs').style.display='block';
   document.getElementById('rmt').textContent=mt;document.getElementById('rdc').textContent=DESC[mt];
